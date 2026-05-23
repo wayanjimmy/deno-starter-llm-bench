@@ -1,0 +1,14 @@
+{
+  "tasks": {
+    "start": "deno run --allow-net --allow-env --allow-read --allow-sys main.ts"
+  },
+  "imports": {
+    "fastify": "npm:fastify@5.8.5"
+  },
+  "fmt": {
+    "lineWidth": 120,
+    "indentWidth": 2,
+    "singleQuote": true,
+    "semiColons": false
+  }
+}

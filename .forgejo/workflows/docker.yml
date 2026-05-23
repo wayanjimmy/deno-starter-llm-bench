@@ -1,0 +1,18 @@
+name: Docker
+on:
+  workflow_dispatch:
+jobs:
+  docker:
+    name: Build & Publish Docker Image
+    runs-on: linux-amd64
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+        with:
+          github-server-url: ${{ vars.GIT_SERVER_URL }}
+
+      - name: Publish image
+        env:
+          CI_REGISTRY_USER: ${{ secrets.CI_REGISTRY_USER }}
+          CI_REGISTRY_PASSWORD: ${{ secrets.CI_REGISTRY_PASSWORD }}
+        run: task docker:publish

@@ -1,0 +1,93 @@
+version: '3'
+
+vars:
+  IMAGE: docker.io/wayanjimmy/jimboylabs-deno-starter
+  PORT: '{{.PORT | default "3000"}}'
+
+tasks:
+  default:
+    desc: List available tasks
+    cmds:
+      - task --list
+
+  start:
+    desc: Run the Fastify server (Deno)
+    cmds:
+      - deno task start
+
+  fmt:
+    desc: Format sources with deno fmt
+    cmds:
+      - deno fmt
+
+  test:smoke:
+    desc: Start the server in background, poll /health, assert OK, then stop
+    cmds:
+      - |
+          set -eu
+          PORT={{.PORT}}
+          LOG=$(mktemp)
+          PIDFILE=$(mktemp)
+          trap 'if [ -s "$PIDFILE" ]; then kill "$(cat $PIDFILE)" 2>/dev/null || true; fi; rm -f "$LOG" "$PIDFILE"' EXIT
+          PORT=$PORT deno task start >"$LOG" 2>&1 &
+          echo $! >"$PIDFILE"
+          ATTEMPTS=30
+          i=0
+          while [ $i -lt $ATTEMPTS ]; do
+            RESPONSE=$(curl -fsS "http://127.0.0.1:$PORT/health" 2>/dev/null || true)
+            case "$RESPONSE" in
+              OK*) echo "smoke: /health -> $RESPONSE"; exit 0 ;;
+            esac
+            i=$((i+1))
+            sleep 1
+          done
+          echo "smoke: /health did not return OK within ${ATTEMPTS}s" >&2
+          echo "---- server log ----" >&2
+          cat "$LOG" >&2
+          exit 1
+
+  tag:
+    desc: Print the computed container tag for the current HEAD
+    cmds:
+      - |
+          set -eu
+          BRANCH=$(git rev-parse --abbrev-ref HEAD | sed 's|/|-|g')
+          SHA=$(git rev-parse --short HEAD)
+          DT=$(git show -s --date=format:'%Y%m%d%H%M%S' --format=%cd HEAD)
+          echo "${BRANCH}-${SHA}-${DT}"
+
+  docker:login:
+    desc: Login to docker.io using CI_REGISTRY_USER / CI_REGISTRY_PASSWORD
+    cmds:
+      - podman login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" docker.io
+
+  docker:build:
+    desc: Build the container image tagged with branch-sha-datetime
+    cmds:
+      - |
+          set -eu
+          BRANCH=$(git rev-parse --abbrev-ref HEAD | sed 's|/|-|g')
+          SHA=$(git rev-parse --short HEAD)
+          DT=$(git show -s --date=format:'%Y%m%d%H%M%S' --format=%cd HEAD)
+          TAG="${BRANCH}-${SHA}-${DT}"
+          echo "Building {{.IMAGE}}:${TAG}"
+          podman build --format=docker -t "{{.IMAGE}}:${TAG}" .
+
+  docker:push:
+    desc: Push the freshly built image
+    cmds:
+      - |
+          set -eu
+          BRANCH=$(git rev-parse --abbrev-ref HEAD | sed 's|/|-|g')
+          SHA=$(git rev-parse --short HEAD)
+          DT=$(git show -s --date=format:'%Y%m%d%H%M%S' --format=%cd HEAD)
+          TAG="${BRANCH}-${SHA}-${DT}"
+          echo "Pushing {{.IMAGE}}:${TAG}"
+          podman push "{{.IMAGE}}:${TAG}"
+
+  docker:publish:
+    desc: Login, build, and push the container image
+    cmds:
+      - task: docker:login
+      - task: docker:build
+      - task: docker:push

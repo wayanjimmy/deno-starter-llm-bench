@@ -1,0 +1,16 @@
+name: Test
+on:
+  push:
+  pull_request:
+jobs:
+  smoke:
+    name: Smoke test
+    runs-on: linux-amd64
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+        with:
+          github-server-url: ${{ vars.GIT_SERVER_URL }}
+
+      - name: Run smoke test
+        run: task test:smoke

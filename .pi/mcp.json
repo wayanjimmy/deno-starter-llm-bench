@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "pgr": {
+      "command": "pgr",
+      "args": [],
+      "cwd": "~/clones/labs/jimboylabs-deno-starter",
+      "env": {
+        "PGR_OUTPUT_PROFILE": "full_v4"
+      },
+      "directTools": true
+    }
+  }
+}

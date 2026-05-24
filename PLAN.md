@@ -28,7 +28,8 @@ home page.
 ### 3. Layout function
 
 Add a single `layout({ title, body })` function that returns the full HTML document (doctype, `<head>`, oat.ink CSS
-link, `<main class="container">`). All future pages call it.
+link, `<main class="container">`). All future pages call it. Consult `docs/oat-ui-reference.md` for the CDN `<link>` /
+`<script>` tags, theme variables, and the semantic HTML patterns to use across all subsequent views.
 
 ### 4. Flash messages
 

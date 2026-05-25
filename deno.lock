@@ -1,7 +1,9 @@
 {
   "version": "5",
   "specifiers": {
-    "npm:fastify@5.8.5": "5.8.5"
+    "npm:@fastify/formbody@8.0.2": "8.0.2",
+    "npm:fastify@5.8.5": "5.8.5",
+    "npm:playwright@1.49.1": "1.49.1"
   },
   "npm": {
     "@fastify/ajv-compiler@4.0.5": {
@@ -19,6 +21,13 @@
       "integrity": "sha512-uik7yYHkLr6fxd8hJSZ8c+xF4WafPK+XzneQDPU+D10r5X19GW8lJcom2YijX2+qtFF1ENJlHXKFM9ouXNJYgQ==",
       "dependencies": [
         "fast-json-stringify"
+      ]
+    },
+    "@fastify/formbody@8.0.2": {
+      "integrity": "sha512-84v5J2KrkXzjgBpYnaNRPqwgMsmY7ZDjuj0YVuMR3NXCJRCgKEZy/taSP1wUYGn0onfxJpLyRGDLa+NMaDJtnA==",
+      "dependencies": [
+        "fast-querystring",
+        "fastify-plugin"
       ]
     },
     "@fastify/forwarded@3.0.1": {
@@ -103,6 +112,9 @@
     "fast-uri@3.1.2": {
       "integrity": "sha512-rVjf7ArG3LTk+FS6Yw81V1DLuZl1bRbNrev6Tmd/9RaroeeRRJhAt7jg/6YFxbvAQXUCavSoZhPPj6oOx+5KjQ=="
     },
+    "fastify-plugin@5.1.0": {
+      "integrity": "sha512-FAIDA8eovSt5qcDgcBvDuX/v0Cjz0ohGhENZ/wpc3y+oZCY2afZ9Baqql3g/lC+OHRnciQol4ww7tuthOb9idw=="
+    },
     "fastify@5.8.5": {
       "integrity": "sha512-Yqptv59pQzPgQUSIm87hMqHJmdkb1+GPxdE6vW6FRyVE9G86mt7rOghitiU4JHRaTyDUk9pfeKmDeu70lAwM4Q==",
       "dependencies": [
@@ -136,6 +148,11 @@
         "fast-querystring",
         "safe-regex2"
       ]
+    },
+    "fsevents@2.3.2": {
+      "integrity": "sha512-xiqMQR4xAeHTuB9uWm+fFRcIOgKBMiOBP+eXiyT7jsgVCq1bkVygt00oASowB7EdtpOHaaPgKt812P9ab+DDKA==",
+      "os": ["darwin"],
+      "scripts": true
     },
     "ipaddr.js@2.4.0": {
       "integrity": "sha512-9VGk3HGanVE6JoZXHiCpnGy5X0jYDnN4EA4lntFPj+1vIWlFhIylq2CrrCOJH9EAhc5CYhq18F2Av2tgoAPsYQ=="
@@ -183,6 +200,20 @@
         "safe-stable-stringify",
         "sonic-boom",
         "thread-stream"
+      ],
+      "bin": true
+    },
+    "playwright-core@1.49.1": {
+      "integrity": "sha512-BzmpVcs4kE2CH15rWfzpjzVGhWERJfmnXmniSyKeRZUs9Ws65m+RGIi7mjJK/euCegfn3i7jvqWeWyHe9y3Vgg==",
+      "bin": true
+    },
+    "playwright@1.49.1": {
+      "integrity": "sha512-VYL8zLoNTBxVOrJBbDuRgDWa3i+mfQgDTrL8Ah9QXZ7ax4Dsj0MSq5bYgytRnDVVe+njoKnfsYkH3HzqVj5UZA==",
+      "dependencies": [
+        "playwright-core"
+      ],
+      "optionalDependencies": [
+        "fsevents"
       ],
       "bin": true
     },
@@ -254,7 +285,9 @@
   },
   "workspace": {
     "dependencies": [
-      "npm:fastify@5.8.5"
+      "npm:@fastify/formbody@8.0.2",
+      "npm:fastify@5.8.5",
+      "npm:playwright@1.49.1"
     ]
   }
 }

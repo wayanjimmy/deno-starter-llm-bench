@@ -3,7 +3,9 @@
     "start": "deno run --allow-net --allow-env --allow-read --allow-sys main.ts"
   },
   "imports": {
-    "fastify": "npm:fastify@5.8.5"
+    "fastify": "npm:fastify@5.8.5",
+    "@fastify/formbody": "npm:@fastify/formbody@8.0.2",
+    "playwright": "npm:playwright@1.49.1"
   },
   "fmt": {
     "lineWidth": 120,

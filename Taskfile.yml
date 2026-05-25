@@ -24,7 +24,7 @@ tasks:
     desc: Start the server in background, poll /health, assert OK, then stop
     cmds:
       - |
-          set -eu
+          set -e
           PORT={{.PORT}}
           LOG=$(mktemp)
           PIDFILE=$(mktemp)
@@ -45,6 +45,35 @@ tasks:
           echo "---- server log ----" >&2
           cat "$LOG" >&2
           exit 1
+
+  eval:e2e:
+    desc: Run Playwright eval tests
+    cmds:
+      - |
+          set -e
+          PORT=3100
+          LOG=$(mktemp)
+          PIDFILE=$(mktemp)
+          trap 'if [ -s "$PIDFILE" ]; then kill "$(cat $PIDFILE)" 2>/dev/null || true; fi; rm -f "$LOG" "$PIDFILE"' EXIT
+          PORT=$PORT HMAC_SECRET=eval-secret-key deno task start >"$LOG" 2>&1 &
+          echo $! >"$PIDFILE"
+          ATTEMPTS=30
+          i=0
+          while [ $i -lt $ATTEMPTS ]; do
+            RESPONSE=$(curl -fsS "http://127.0.0.1:$PORT/health" 2>/dev/null || true)
+            case "$RESPONSE" in
+              OK*) break ;;
+            esac
+            i=$((i+1))
+            sleep 1
+          done
+          if [ $i -eq $ATTEMPTS ]; then
+            echo "eval:e2e: /health did not return OK within ${ATTEMPTS}s" >&2
+            echo "---- server log ----" >&2
+            cat "$LOG" >&2
+            exit 1
+          fi
+          deno run -A scripts/eval-e2e.ts --baseUrl "http://127.0.0.1:$PORT"
 
   tag:
     desc: Print the computed container tag for the current HEAD

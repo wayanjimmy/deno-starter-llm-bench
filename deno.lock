@@ -1,6 +1,7 @@
 {
   "version": "5",
   "specifiers": {
+    "npm:@fastify/cookie@11.0.1": "11.0.1",
     "npm:@fastify/formbody@8.0.2": "8.0.2",
     "npm:fastify@5.8.5": "5.8.5",
     "npm:playwright@1.49.1": "1.49.1"
@@ -12,6 +13,13 @@
         "ajv",
         "ajv-formats",
         "fast-uri"
+      ]
+    },
+    "@fastify/cookie@11.0.1": {
+      "integrity": "sha512-n1Ooz4bgQ5LcOlJQboWPfsMNxIrGV0SgU85UkctdpTlCQE0mtA3rlspOPUdqk9ubiiZn053ucnia4DjTquI4/g==",
+      "dependencies": [
+        "cookie",
+        "fastify-plugin"
       ]
     },
     "@fastify/error@4.2.0": {
@@ -285,6 +293,7 @@
   },
   "workspace": {
     "dependencies": [
+      "npm:@fastify/cookie@11.0.1",
       "npm:@fastify/formbody@8.0.2",
       "npm:fastify@5.8.5",
       "npm:playwright@1.49.1"

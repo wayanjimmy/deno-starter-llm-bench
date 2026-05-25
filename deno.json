@@ -5,6 +5,7 @@
   "imports": {
     "fastify": "npm:fastify@5.8.5",
     "@fastify/formbody": "npm:@fastify/formbody@8.0.2",
+    "@fastify/cookie": "npm:@fastify/cookie@11.0.1",
     "playwright": "npm:playwright@1.49.1"
   },
   "fmt": {

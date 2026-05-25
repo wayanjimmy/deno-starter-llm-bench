@@ -26,7 +26,8 @@ additional concepts.
 - **Language:** TypeScript only (`.ts`). Deno runs `.ts` natively — no build step, no transpile, no `tsc`.
 - **Views:** Server-rendered HTML strings written directly in TypeScript.
 - **Client:** Vanilla JavaScript under `public/`. No frameworks, no bundler.
-- **CSS:** [oat.ink](https://oat.ink) via CDN. See `docs/oat-ui-reference.md` for component patterns, class names, and HTML recipes relevant to this project.
+- **CSS:** [Pico CSS](https://picocss.com) via CDN. See `docs/pico-css-reference.md` for component patterns, class
+  names, and HTML recipes relevant to this project.
 - **Datastore:** **In-memory only** (Maps and arrays). State is **ephemeral** and resets on every restart by design. Do
   not introduce SQLite, files, Redis, or any other persistence.
 - **Task runner:** [Taskfile](https://taskfile.dev). Common commands live in `Taskfile.yml`.

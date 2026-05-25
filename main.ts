@@ -11,7 +11,7 @@ app.get('/', async (_req, reply) => {
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Incident Desk</title>
-  <link rel="stylesheet" href="https://oat.ink/oat.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
 </head>
 <body>
   <main class="container">

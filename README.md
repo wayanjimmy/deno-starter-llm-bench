@@ -12,7 +12,7 @@ A deliberately tiny **Deno + Fastify** scaffold used as an **AI coding agent ben
 - Deno **2.8.0**
 - Fastify **5.8.5** (pinned in `deno.json`)
 - TypeScript only — no build step, no bundler
-- SSR HTML strings + vanilla JS + [oat.ink](https://oat.ink) CSS
+- SSR HTML strings + vanilla JS + [Pico CSS](https://picocss.com) CSS
 - **In-memory** (ephemeral) state — resets on restart by design
 - [Taskfile](https://taskfile.dev) for local + CI orchestration
 

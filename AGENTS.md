@@ -100,7 +100,11 @@ inspectable in one read.
 - **Stateless backend.** No in-process session table. Sessions and CSRF tokens must use **HMAC-signed cookies** so the
   process can be restarted or horizontally scaled without breaking auth.
 - **Ephemeral domain state.** Incidents, Comments, ActivityEvents, Users and Teams all live in module-level `Map`s /
-  arrays in `main.ts`. Seed a small fixture set on boot (Platform + Infra teams, a few demo users).
+  arrays in `main.ts`. Seed a small fixture set on boot:
+  - Teams: `Platform`, `Infra`.
+  - Manager User: `manager` (password: `manager123`)
+  - Platform Agent User: `platform_agent` (password: `agent123`)
+  - Infra Agent User: `infra_agent` (password: `agent123`)
 - **Domain invariants are non-negotiable.** Re-read §6 of `docs/incident-desk-domain.md` before touching any mutating
   route. In particular:
   - Every state-changing operation on an incident **must** produce an `ActivityEvent`.

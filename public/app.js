@@ -1,2 +1,13 @@
-// Vanilla client-side enhancement entrypoint.
-// Keep small. Pages must work without JS.
+document.addEventListener('DOMContentLoaded', () => {
+  const search = document.getElementById('search-input')
+  if (search && search instanceof HTMLInputElement) {
+    let timer
+    search.addEventListener('input', () => {
+      clearTimeout(timer)
+      timer = setTimeout(() => {
+        const value = search.value
+        window.location.href = `/incidents?q=${encodeURIComponent(value)}`
+      }, 300)
+    })
+  }
+})
